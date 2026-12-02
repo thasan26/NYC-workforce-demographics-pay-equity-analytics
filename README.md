@@ -46,8 +46,8 @@ Running the pipeline writes to `outputs/`:
 ## Quick start
 
 ```bash
-git clone https://github.com/thasan26/nyc-workforce-equity-analytics.git
-cd nyc-workforce-equity-analytics
+git clone https://github.com/thasan26/NYC-workforce-demographics-pay-equity-analytics.git
+cd NYC-workforce-demographics-pay-equity-analytics
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
