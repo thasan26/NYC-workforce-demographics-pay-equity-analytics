@@ -7,7 +7,7 @@ _Generated December 23, 2026 from the Local Law 18 Pay and Demographics Report (
 - **Workforce covered:** about 174,123 employees across 36 agencies.
 - **Women** are 41.6% of employees with a reported gender and 32.9% of Officials & Administrators.
 - **Gender pay gap:** women's average full-time pay is 14.1% below men's ($75,545 vs $87,901). Job sorting (which agencies and EEO-4 job categories women and men work in) accounts for 8.8% of men's average pay; the gap between women and men in the same agency and job category accounts for 5.3%.
-- **Four-fifths screen:** 17 group-outcome pairs fall below the 80% impact ratio citywide (see table below).
+- **Four-fifths screen:** 16 group-outcome pairs fall below the 80% impact ratio citywide (see table below).
 
 ## Pay gaps by group (full-time)
 
@@ -48,17 +48,16 @@ A ratio below 1.00 means the group is under-represented relative to its workforc
 | Pay >= $100k | Native Hawaiian / Pacific Islander | 27.3% | 48.2% | 0.57 |
 | Pay >= $100k | Hispanic or Latino | 29.5% | 48.2% | 0.61 |
 | Pay >= $100k | Asian | 32.9% | 48.2% | 0.68 |
-| Pay >= $100k | Female | 19.1% | 48.5% | 0.39 |
-| Pay >= $100k | Non-binary | 19.4% | 48.5% | 0.40 |
+| Pay >= $100k | Female | 19.1% | 41.7% | 0.46 |
+| Pay >= $100k | Non-binary | 19.4% | 41.7% | 0.47 |
 | Officials & Administrators | Black | 8.4% | 17.5% | 0.48 |
 | Officials & Administrators | Native Hawaiian / Pacific Islander | 9.8% | 17.5% | 0.56 |
 | Officials & Administrators | Hispanic or Latino | 10.5% | 17.5% | 0.60 |
 | Officials & Administrators | American Indian / Alaska Native | 11.6% | 17.5% | 0.66 |
 | Officials & Administrators | Two or More Races | 12.5% | 17.5% | 0.71 |
 | Officials & Administrators | Asian | 13.9% | 17.5% | 0.80 |
-| Officials & Administrators | Non-binary | 5.8% | 21.2% | 0.27 |
-| Officials & Administrators | Female | 10.2% | 21.2% | 0.48 |
-| Officials & Administrators | Male | 14.2% | 21.2% | 0.67 |
+| Officials & Administrators | Non-binary | 5.8% | 14.2% | 0.41 |
+| Officials & Administrators | Female | 10.2% | 14.2% | 0.72 |
 
 The four-fifths rule is a screening heuristic from the EEOC Uniform Guidelines, used here on workforce outcomes rather than a single selection procedure. A flag marks where to look closer; it is not a finding of discrimination.
 
@@ -76,7 +75,7 @@ About 79% of rows in 2022 are published as "<5". Re-running every headline metri
 | gender_within_job_gap_pct | 5.7% | 5.3% | 4.9% |
 | gender_sorting_gap_pct | 10.7% | 8.8% | 7.6% |
 | race_groups_below_80pct_high_pay | 6 | 6 | 6 |
-| female_high_pay_impact_ratio | 0.35 | 0.39 | 0.43 |
+| female_high_pay_impact_ratio | 0.40 | 0.46 | 0.51 |
 
 ## Limits
 
