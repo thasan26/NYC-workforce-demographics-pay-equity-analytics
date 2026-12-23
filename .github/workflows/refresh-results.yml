@@ -1,0 +1,33 @@
+# Runs the full pipeline on live NYC Open Data and saves the findings memo and
+# charts to the live-results branch only. It never writes to main.
+name: refresh-results
+on:
+  push:
+    branches: [live-results]
+    paths: [".github/workflows/refresh-results.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/live-results'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - name: Run the pipeline on live data
+        run: |
+          python run_pipeline.py --refresh
+          cp data/raw/ll18_agency_report.meta.json outputs/data_source.json
+          cat outputs/data_source.json
+      - name: Save findings and charts to live-results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f outputs/FINDINGS.md outputs/charts outputs/data_source.json
+          git diff --cached --quiet || { git commit -m "Save results from live NYC Open Data"; git push origin HEAD:live-results; }
