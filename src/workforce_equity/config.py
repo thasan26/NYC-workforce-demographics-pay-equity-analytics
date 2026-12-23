@@ -79,5 +79,6 @@ LEADERSHIP_CATEGORY = "Officials and Administrators"
 # --- Analysis thresholds ------------------------------------------------------------
 HIGH_PAY_THRESHOLD = 100_000      # full-time annual pay counted as "high-paid"
 FOUR_FIFTHS = 0.80                # EEOC Uniform Guidelines adverse-impact ratio
+MIN_BENCHMARK_SHARE = 0.02        # smallest share of the pool a group needs to be the highest-rate benchmark
 MIN_GROUP_SIZE = 30               # smallest group (est. employees) used in ratio tests
 MIN_AGENCY_SIZE = 250             # smallest agency (est. employees) shown in agency tables

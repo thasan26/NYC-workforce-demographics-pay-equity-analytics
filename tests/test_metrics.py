@@ -44,6 +44,15 @@ def test_adverse_impact_flags():
     assert t.loc["Female", "rate"] == pytest.approx(0.3)
     assert t.loc["Female", "impact_ratio"] == pytest.approx(0.5)
     assert bool(t.loc["Female", "flag_below_80pct"]) and not bool(t.loc["Male", "flag_below_80pct"])
+    # A group under 2% of the pool is reported but never sets the benchmark.
+    big = _toy([("A", "X", "Male", 120_000, 1200), ("A", "X", "Male", 50_000, 800),
+                ("A", "X", "Female", 120_000, 1100), ("A", "X", "Female", 50_000, 900),
+                ("A", "X", "Other Gender", 120_000, 40)])
+    for by in (None, "agency_name"):
+        t = metrics.adverse_impact(big, 2022, "gender", by=by).set_index("group")
+        assert t.loc["Male", "impact_ratio"] == pytest.approx(1.0)
+        assert t.loc["Female", "impact_ratio"] == pytest.approx(0.55 / 0.6)
+        assert t.loc["Other Gender", "impact_ratio"] > 1
 
 
 def test_decomposition_pure_sorting():

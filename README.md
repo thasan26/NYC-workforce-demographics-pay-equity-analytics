@@ -110,6 +110,7 @@ $$\text{rate}_g = \frac{\text{employees in } g \text{ reaching the outcome}}{\te
 
 Ratios below **0.80** are flagged (EEOC Uniform Guidelines, 29 CFR 1607.4(D)). *Unknown* and groups under 30
 employees are excluded to avoid noise.
+The benchmark (highest rate) comes only from groups with at least 2% of the pool, so a very small group cannot set it.
 </details>
 
 <details open>

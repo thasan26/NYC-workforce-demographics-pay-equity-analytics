@@ -78,7 +78,9 @@ def adverse_impact(df: pd.DataFrame, year: int, dim: str, outcome: str = "high_p
     Rate = share of each group's full-time employees who reach ``outcome``
     (pay >= threshold, or leadership). Impact ratio = rate / highest group's rate.
     Ratios under 0.80 are flagged. Unknown groups and groups below
-    ``MIN_GROUP_SIZE`` are excluded from the comparison.
+    ``MIN_GROUP_SIZE`` are excluded from the comparison. The highest rate is taken
+    from groups that make up at least ``MIN_BENCHMARK_SHARE`` of the pool, so a very
+    small group cannot set the benchmark; its own ratio can then exceed 1.
     """
     d = df[(df["data_year"] == year) & df["full_time"]].copy()
     if outcome == "leadership":
@@ -91,8 +93,9 @@ def adverse_impact(df: pd.DataFrame, year: int, dim: str, outcome: str = "high_p
         employees=(W, "sum"), outcome_employees=("hit_w", "sum")).reset_index()
     t = t[t["employees"] >= config.MIN_GROUP_SIZE]
     t["rate"] = t["outcome_employees"] / t["employees"]
-    grp = t.groupby(by)["rate"] if by else t["rate"]
-    t["highest_rate"] = grp.transform("max") if by else t["rate"].max()
+    pool = t.groupby(by)["employees"].transform("sum") if by else t["employees"].sum()
+    eligible = t["rate"].where(t["employees"] / pool >= config.MIN_BENCHMARK_SHARE)
+    t["highest_rate"] = eligible.groupby(t[by]).transform("max") if by else eligible.max()
     t["impact_ratio"] = np.where(t["highest_rate"] > 0, t["rate"] / t["highest_rate"], np.nan)
     t["flag_below_80pct"] = t["impact_ratio"] < config.FOUR_FIFTHS
     t.insert(0, "outcome", "Pay >= $100k" if outcome == "high_paid" else "Officials & Administrators")

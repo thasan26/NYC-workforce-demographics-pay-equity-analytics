@@ -4,7 +4,7 @@ name: refresh-results
 on:
   push:
     branches: [live-results]
-    paths: [".github/workflows/refresh-results.yml"]
+    paths: [".github/workflows/refresh-results.yml", "src/**"]
 
 permissions:
   contents: write

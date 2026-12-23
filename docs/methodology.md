@@ -25,7 +25,8 @@ under-representation.
 
 **Four-fifths screen** (EEOC Uniform Guidelines, 29 CFR 1607.4(D)). For each group *g* among full-time staff:
 rate(g) = employees reaching the outcome / employees. Impact ratio = rate(g) / max over groups of rate.
-Ratios under 0.80 are flagged. "Unknown" groups and groups under 30 employees are excluded. The rule was
+Ratios under 0.80 are flagged. "Unknown" groups and groups under 30 employees are excluded.
+The benchmark (highest rate) comes only from groups with at least 2% of the pool, so a very small group cannot set it. The rule was
 written for selection procedures; applying it to workforce outcomes is a screening convention, not a legal test.
 
 **Duncan index of dissimilarity** for groups *a* and *b* across EEO-4 categories *c* within an agency:
