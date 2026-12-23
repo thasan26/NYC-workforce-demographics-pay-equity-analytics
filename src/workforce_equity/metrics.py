@@ -84,7 +84,7 @@ def adverse_impact(df: pd.DataFrame, year: int, dim: str, outcome: str = "high_p
     """
     d = df[(df["data_year"] == year) & df["full_time"]].copy()
     if outcome == "leadership":
-        d["hit"] = d["eeo4"].eq(config.LEADERSHIP_CATEGORY)
+        d["hit"] = d["eeo4"].eq(config.LEADERSHIP_CATEGORY).fillna(False).astype(bool)
     else:
         d["hit"] = d["high_paid"]
     d = d[~d[dim].isin(["Unknown", config.UNKNOWN])]

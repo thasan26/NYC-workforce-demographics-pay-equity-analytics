@@ -79,7 +79,7 @@ def clean(raw: pd.DataFrame) -> pd.DataFrame:
     df["data_year"] = df["data_year"].astype(int)
 
     # Counts: "<5" is suppressed; everything else must be a whole number.
-    df["suppressed"] = df["number_of_employees"].eq(config.SUPPRESSED_TOKEN)
+    df["suppressed"] = df["number_of_employees"].eq(config.SUPPRESSED_TOKEN).fillna(False).astype(bool)
     df["reported_count"] = pd.to_numeric(
         df["number_of_employees"].where(~df["suppressed"]).astype(object), errors="coerce").astype(float)
     bad = ~df["suppressed"] & df["reported_count"].isna()
@@ -99,7 +99,7 @@ def clean(raw: pd.DataFrame) -> pd.DataFrame:
 
     # Pay: annual for full-time, hourly for part-time/seasonal (never mixed in pay metrics).
     df["pay_mid"] = _pay_midpoint(df)
-    df["full_time"] = df["status"].eq("Full-Time")
+    df["full_time"] = df["status"].eq("Full-Time").fillna(False).astype(bool)
     df["high_paid"] = df["full_time"] & (df["pay_lower"] >= config.HIGH_PAY_THRESHOLD)
 
     log.info("Cleaned %s of %s rows; %.1f%% of rows suppressed (<5)", len(df), n0, 100 * df["suppressed"].mean())
